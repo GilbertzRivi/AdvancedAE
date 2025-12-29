@@ -33,7 +33,7 @@ import appeng.me.cluster.implementations.CraftingCPUCluster;
 import appeng.me.service.CraftingService;
 
 @Mixin(value = CraftingService.class, remap = false)
-public class MixinCraftingService {
+public class MixinCraftingServiceAE2CL {
 
     @Unique
     private static final Comparator<AdvCraftingCPUCluster> FAST_FIRST_COMPARATOR = Comparator.comparingInt(
@@ -43,9 +43,6 @@ public class MixinCraftingService {
 
     @Unique
     private final Set<AdvCraftingCPUCluster> advancedAE$advCraftingCPUClusters = new HashSet<>();
-
-    @Unique
-    private long advancedAE$latestChange;
 
     @Shadow
     private long lastProcessedCraftingLogicChangeTick;
@@ -96,7 +93,6 @@ public class MixinCraftingService {
         }
 
         if (latestChangeLocal > latestChange) {
-            // our crafting CPUs did something, fire notifications
             this.lastProcessedCraftingLogicChangeTick = -1;
         }
     }
@@ -175,7 +171,8 @@ public class MixinCraftingService {
     }
 
     @Inject(
-            method = "submitJob",
+            method =
+                    "submitJob(Lappeng/api/networking/crafting/ICraftingPlan;Lappeng/api/networking/crafting/ICraftingRequester;Lappeng/api/networking/crafting/ICraftingCPU;ZLappeng/api/networking/security/IActionSource;Z)Lappeng/api/networking/crafting/ICraftingSubmitResult;",
             at =
                     @At(
                             value = "INVOKE_ASSIGN",
@@ -191,9 +188,12 @@ public class MixinCraftingService {
             ICraftingCPU target,
             boolean prioritizePower,
             IActionSource src,
+            boolean isFollowing,
             CallbackInfoReturnable<ICraftingSubmitResult> cir,
             CraftingCPUCluster cpuCluster,
             MutableObject<UnsuitableCpus> unsuitableCpusResult) {
+
+        // Aktualnie ignorujemy isFollowing po stronie AdvancedAE (żeby było kompatybilnie bez zmian w API).
         if (target instanceof AdvCraftingCPUCluster advCpuCluster) {
             cir.setReturnValue(advCpuCluster.submitJob(this.grid, job, src, requestingMachine));
         } else {
@@ -203,7 +203,6 @@ public class MixinCraftingService {
                 cir.setReturnValue(advCluster.submitJob(this.grid, job, src, requestingMachine));
             } else if (cpuCluster == null) {
                 var unsuitableCpus = unsuitableCpusResult.getValue();
-                // If no CPUs were unsuitable, but we couldn't find one, that means there aren't any
                 if (unsuitableCpus == null) {
                     cir.setReturnValue(CraftingSubmitResult.NO_CPU_FOUND);
                 } else {
@@ -245,14 +244,11 @@ public class MixinCraftingService {
         }
 
         validCpusClusters.sort((a, b) -> {
-            // Prioritize sorting by selected mode
             var firstPreferred = a.isPreferredFor(src);
             var secondPreferred = b.isPreferredFor(src);
             if (firstPreferred != secondPreferred) {
-                // Sort such that preferred comes first, not preferred second
                 return Boolean.compare(secondPreferred, firstPreferred);
             }
-
             return FAST_FIRST_COMPARATOR.compare(a, b);
         });
 
@@ -282,7 +278,6 @@ public class MixinCraftingService {
                 requested += cpu.craftingLogic.getWaitingFor(what);
             }
         }
-
         cir.setReturnValue(requested);
     }
 

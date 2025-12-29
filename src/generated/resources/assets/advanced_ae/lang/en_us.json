@@ -51,6 +51,7 @@
   "gui.advanced_ae.ThroughputMonitorValue": "%s%s/s",
   "gui.advanced_ae.UpgradeNotEnabledMessage": "%s is not enabled.",
   "gui.advanced_ae.UpgradeNotInstalledMessage": "%s is not installed.",
+  "gui.ae2.With": "with",
   "gui.tooltips.advanced_ae.AcceleratorThreads": "Provides %d co-processing threads per block.",
   "gui.tooltips.advanced_ae.AnyButton": "Target the face adjacent to the adv. pattern provider",
   "gui.tooltips.advanced_ae.AttackSpeedTooltip": "Boosts the user's attack speed by %s.",

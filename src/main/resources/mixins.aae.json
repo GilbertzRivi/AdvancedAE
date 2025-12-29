@@ -6,16 +6,22 @@
   "refmap": "mixins.aae.refmap.json",
   "compatibilityLevel": "JAVA_11",
   "mixins": [
+    "ae2cl.MixinCraftingJobStatusPacketCtorShim",
+    "ae2cl.MixinEncodedPatternItemShim",
+    "ae2cl.MixinGuiTextShim",
     "MixinIOBusPartInvoker",
+    "ae2cl.MixinPatternDetailsHelperShim",
     "MixinPatternEncodingTermMenu",
     "MixinPatternProviderLogic",
+    "ae2cl.MixinProcessingPatternItemShim",
     "appflux.MixinAdvPatternProviderLogic",
     "appflux.MixinAdvPatternProviderLogicHost",
     "appflux.MixinAdvPatternProviderMenu",
     "client.BuiltInModelHooksAccessor",
     "client.ModelBakeryMixin",
     "cpu.MixinCraftingCPUMenu",
-    "cpu.MixinCraftingService",
+    "cpu.MixinCraftingServiceAE2",
+    "cpu.MixinCraftingServiceAE2CL",
     "eae.MixinContainerPatternModifier"
   ],
   "client": [

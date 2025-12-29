@@ -55,6 +55,8 @@ public class AAELanguageProvider extends LanguageProvider {
         add("key." + AdvancedAE.MOD_ID + ".category", "Advanced AE");
         add("key.ae2.wireless_quantum_crafter_terminal", "Open Wireless Quantum Crafter Terminal");
         add("curios.identifier.adv_pattern_encoder", "Pattern Encoder");
+        // AE2CL compatibility (GuiText.With shim)
+        add("gui.ae2.With", "with");
     }
 
     public void add(FluidType key, String englishName) {
